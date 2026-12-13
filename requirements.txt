@@ -1,3 +1,5 @@
-﻿flet
+flet
 fpdf2
 Pillow
+arabic-reshaper
+python-bidi
