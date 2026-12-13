@@ -14,7 +14,7 @@ def fix_punjabi(text):
     return str(text)
 
 
-def btn_style(bg_color, fg_color=ft.colors.WHITE):
+def btn_style(bg_color, fg_color=ft.Colors.WHITE):
     return ft.ButtonStyle(bgcolor=bg_color, color=fg_color, padding=ft.padding.symmetric(horizontal=12, vertical=8))
 
 
@@ -29,8 +29,8 @@ def main(page: ft.Page):
     history_data = []
     MY_MOB = "9592571715"
 
-    def show_snack(msg, bg=ft.colors.GREEN_700):
-        page.open(ft.SnackBar(content=ft.Text(msg, color=ft.colors.WHITE), bgcolor=bg))
+    def show_snack(msg, bg=ft.Colors.GREEN_700):
+        page.open(ft.SnackBar(content=ft.Text(msg, color=ft.Colors.WHITE), bgcolor=bg))
 
     def to_karm(k, f, i, s):
         try:
@@ -135,7 +135,7 @@ def main(page: ft.Page):
     )
 
     grand_total_display = ft.Text(
-        "ਕੁੱਲ ਰਕਬਾ: 0 ਮਰਲਾ | 0.0 ਗਜ਼", size=17, weight="bold", color=ft.colors.BLUE_800
+        "ਕੁੱਲ ਰਕਬਾ: 0 ਮਰਲਾ | 0.0 ਗਜ਼", size=17, weight="bold", color=ft.Colors.BLUE_800
     )
 
     def refresh_total_display():
@@ -159,7 +159,7 @@ def main(page: ft.Page):
                 [
                     ft.Column(
                         [
-                            ft.Text(label, weight="bold", size=13, color=ft.colors.GREEN_700 if val >= 0 else ft.colors.RED_700),
+                            ft.Text(label, weight="bold", size=13, color=ft.Colors.GREEN_700 if val >= 0 else ft.Colors.RED_700),
                             ft.Text(f"ਵੇਰਵਾ: {detail}", size=11, italic=True),
                             ft.Text(area_txt, size=12, weight="bold") if not is_info else ft.Container(),
                         ],
@@ -167,8 +167,8 @@ def main(page: ft.Page):
                         spacing=2,
                     ),
                     ft.IconButton(
-                        ft.icons.DELETE_OUTLINE,
-                        icon_color=ft.colors.RED_700,
+                        ft.Icons.DELETE_OUTLINE,
+                        icon_color=ft.Colors.RED_700,
                         on_click=lambda _, v=val, d_str=entry_str, info=is_info: remove_entry(v, entry, d_str, info),
                     ),
                 ]
@@ -176,7 +176,7 @@ def main(page: ft.Page):
             padding=8,
             border=ft.border.all(1, "#e0e0e0"),
             border_radius=8,
-            bgcolor=ft.colors.WHITE,
+            bgcolor=ft.Colors.WHITE,
         )
         calculation_history.controls.insert(0, entry)
         refresh_total_display()
@@ -204,7 +204,7 @@ def main(page: ft.Page):
     async def generate_pdf(e):
         try:
             if not os.path.exists(FONT_PATH):
-                show_snack("Raavi.ttf ਫਾਈਲ ਨਹੀਂ ਮਿਲੀ", ft.colors.RED_700)
+                show_snack("Raavi.ttf ਫਾਈਲ ਨਹੀਂ ਮਿਲੀ", ft.Colors.RED_700)
                 return
 
             pdf = FPDF()
@@ -276,7 +276,7 @@ def main(page: ft.Page):
                 src_bytes=pdf_bytes,
             )
         except Exception as ex:
-            show_snack(f"PDF ਗਲਤੀ: {str(ex)}", ft.colors.RED_700)
+            show_snack(f"PDF ਗਲਤੀ: {str(ex)}", ft.Colors.RED_700)
 
     def urow():
         labels = [("K", "ਕਰਮ"), ("F", "ਫੁੱਟ"), ("I", "ਇੰਚ"), ("S", "ਸੂਤ")]
@@ -288,8 +288,8 @@ def main(page: ft.Page):
                 height=44,
                 text_size=12,
                 border_radius=8,
-                border_color=ft.colors.BLUE_700,
-                focused_border_color=ft.colors.GREEN_600,
+                border_color=ft.Colors.BLUE_700,
+                focused_border_color=ft.Colors.GREEN_600,
                 dense=True,
                 text_align=ft.TextAlign.CENTER,
                 keyboard_type=ft.KeyboardType.NUMBER,
@@ -380,7 +380,7 @@ def main(page: ft.Page):
             num, den = sh_num.value or "1", sh_den.value or "1"
             if float(den) == 0:
                 sh_res_txt.value = "❌ ਹੇਠਲਾ ਅੰਕ 0 ਨਹੀਂ ਹੋ ਸਕਦਾ"
-                sh_res_txt.color = ft.colors.RED_700
+                sh_res_txt.color = ft.Colors.RED_700
                 page.update()
                 return
             total_m = float(k) * 160 + float(kn) * 20 + float(m) + float(s) / 9
@@ -389,12 +389,12 @@ def main(page: ft.Page):
                 detail_txt = f"{k}K-{kn}Kn-{m}M-{s}S ({num}/{den})"
                 update_history(share_marla if is_add else -share_marla, "Share (+)" if is_add else "Share (-)", detail_txt)
                 sh_res_txt.value = f"✅ ਸੇਵ: {format_area_full(share_marla)}"
-                sh_res_txt.color = ft.colors.BLUE_700
+                sh_res_txt.color = ft.Colors.BLUE_700
                 clear_fields([sh_kila, sh_kanal, sh_marla, sh_sarsai, sh_num, sh_den])
             page.update()
         except Exception:
             sh_res_txt.value = "❌ ਅੰਕ ਸਹੀ ਭਰੋ"
-            sh_res_txt.color = ft.colors.RED_700
+            sh_res_txt.color = ft.Colors.RED_700
             page.update()
 
     def registry_sale_logic(e):
@@ -405,12 +405,12 @@ def main(page: ft.Page):
             sold_m = float(sk) * 160 + float(skn) * 20 + float(sm) + float(ss) / 9
             if total_m == 0 or sold_m == 0:
                 sh_res_txt.value = "⚠️ ਕੁੱਲ ਅਤੇ ਵੇਚਿਆ ਰਕਬਾ ਭਰੋ"
-                sh_res_txt.color = ft.colors.RED_700
+                sh_res_txt.color = ft.Colors.RED_700
                 page.update()
                 return
             if sold_m > total_m + 0.0001:
                 sh_res_txt.value = "❌ ਵੇਚਿਆ ਰਕਬਾ ਮਾਲਕੀ ਤੋਂ ਵੱਧ ਹੈ!"
-                sh_res_txt.color = ft.colors.RED_700
+                sh_res_txt.color = ft.Colors.RED_700
                 page.update()
                 return
             n, d = int(round(sold_m * 9)), int(round(total_m * 9))
@@ -418,12 +418,12 @@ def main(page: ft.Page):
             fraction = f"{n // common}/{d // common}"
             update_history(-sold_m, "Registry Sale", f"Malki:({tk}K-{tkn}Kn-{tm}M) Sold:({sk}K-{skn}Kn-{sm}M)")
             sh_res_txt.value = f"📜 ਹਿੱਸਾ: {fraction}"
-            sh_res_txt.color = ft.colors.ORANGE_700
+            sh_res_txt.color = ft.Colors.ORANGE_700
             clear_fields([sh_kila, sh_kanal, sh_marla, sh_sarsai, sell_kila, sell_kanal, sell_marla, sell_sarsai])
             page.update()
         except Exception as ex:
             sh_res_txt.value = f"❌ {str(ex)}"
-            sh_res_txt.color = ft.colors.RED_700
+            sh_res_txt.color = ft.Colors.RED_700
             page.update()
 
     def find_missing_side(e):
@@ -511,7 +511,7 @@ def main(page: ft.Page):
         ft.Row(
             [
                 ft.Text("ਪੰਜਾਬ ਜ਼ਮੀਨ ਮਾਸਟਰ", size=18, weight="bold", color="green"),
-                ft.IconButton(ft.icons.PICTURE_AS_PDF, on_click=generate_pdf, icon_color="red"),
+                ft.IconButton(ft.Icons.PICTURE_AS_PDF, on_click=generate_pdf, icon_color="red"),
             ],
             alignment="spaceBetween",
         ),
@@ -523,12 +523,12 @@ def main(page: ft.Page):
         ),
         grand_total_display,
         ft.ExpansionTile(
-            title=ft.Text("📜 ਹਿੱਸਾ ਅਤੇ ਰਜਿਸਟਰੀ", weight="bold", size=14, color=ft.colors.BLUE_800),
+            title=ft.Text("📜 ਹਿੱਸਾ ਅਤੇ ਰਜਿਸਟਰੀ", weight="bold", size=14, color=ft.Colors.BLUE_800),
             maintain_state=True,
             controls=[
                 ft.Container(
                     padding=10,
-                    bgcolor=ft.colors.WHITE,
+                    bgcolor=ft.Colors.WHITE,
                     border_radius=8,
                     content=ft.Column(
                         [
@@ -537,15 +537,15 @@ def main(page: ft.Page):
                             ft.Row([sh_num, ft.Text("/", size=22), sh_den], spacing=6),
                             ft.Row(
                                 [
-                                    ft.FilledButton("ਜੋੜੋ (+)", on_click=lambda _: process_fraction_logic(True), style=btn_style(ft.colors.GREEN_700)),
-                                    ft.FilledButton("ਕੱਢੋ (-)", on_click=lambda _: process_fraction_logic(False), style=btn_style(ft.colors.RED_700)),
+                                    ft.FilledButton("ਜੋੜੋ (+)", on_click=lambda _: process_fraction_logic(True), style=btn_style(ft.Colors.GREEN_700)),
+                                    ft.FilledButton("ਕੱਢੋ (-)", on_click=lambda _: process_fraction_logic(False), style=btn_style(ft.Colors.RED_700)),
                                 ],
                                 spacing=8,
                             ),
                             ft.Divider(),
                             ft.Text("ਵੇਚਿਆ ਰਕਬਾ (Sale):", size=12, weight="bold"),
                             ft.Row([sell_kila, sell_kanal, sell_marla, sell_sarsai], spacing=4, wrap=True),
-                            ft.FilledButton("ਹਿੱਸਾ ਕੱਢੋ", on_click=registry_sale_logic, style=btn_style(ft.colors.ORANGE_800)),
+                            ft.FilledButton("ਹਿੱਸਾ ਕੱਢੋ", on_click=registry_sale_logic, style=btn_style(ft.Colors.ORANGE_800)),
                             sh_res_txt,
                         ],
                         spacing=8,
@@ -565,7 +565,7 @@ def main(page: ft.Page):
                                 [
                                     ft.FilledButton(
                                         "ਜੋੜੋ (+)",
-                                        style=btn_style(ft.colors.GREEN_700),
+                                        style=btn_style(ft.Colors.GREEN_700),
                                         on_click=lambda _: (
                                             (
                                                 lambda v: (
@@ -579,7 +579,7 @@ def main(page: ft.Page):
                                     ),
                                     ft.FilledButton(
                                         "ਘਟਾਓ (-)",
-                                        style=btn_style(ft.colors.RED_700),
+                                        style=btn_style(ft.Colors.RED_700),
                                         on_click=lambda _: (
                                             (
                                                 lambda v: (
@@ -615,7 +615,7 @@ def main(page: ft.Page):
                                 [
                                     ft.FilledButton(
                                         "+",
-                                        style=btn_style(ft.colors.GREEN_700),
+                                        style=btn_style(ft.Colors.GREEN_700),
                                         on_click=lambda _: (
                                             (
                                                 lambda s1, s2: (
@@ -629,7 +629,7 @@ def main(page: ft.Page):
                                     ),
                                     ft.FilledButton(
                                         "-",
-                                        style=btn_style(ft.colors.RED_700),
+                                        style=btn_style(ft.Colors.RED_700),
                                         on_click=lambda _: (
                                             (
                                                 lambda s1, s2: (
@@ -654,7 +654,7 @@ def main(page: ft.Page):
                                 [
                                     ft.FilledButton(
                                         "+",
-                                        style=btn_style(ft.colors.GREEN_700),
+                                        style=btn_style(ft.Colors.GREEN_700),
                                         on_click=lambda _: (
                                             (
                                                 lambda s1, s2, s3: (
@@ -682,7 +682,7 @@ def main(page: ft.Page):
                                     ),
                                     ft.FilledButton(
                                         "-",
-                                        style=btn_style(ft.colors.RED_700),
+                                        style=btn_style(ft.Colors.RED_700),
                                         on_click=lambda _: (
                                             (
                                                 lambda s1, s2, s3: (
@@ -722,7 +722,7 @@ def main(page: ft.Page):
                                 [
                                     ft.FilledButton(
                                         "+",
-                                        style=btn_style(ft.colors.GREEN_700),
+                                        style=btn_style(ft.Colors.GREEN_700),
                                         on_click=lambda _: (
                                             (
                                                 lambda l1, l2, w1, w2: (
@@ -744,7 +744,7 @@ def main(page: ft.Page):
                                     ),
                                     ft.FilledButton(
                                         "-",
-                                        style=btn_style(ft.colors.RED_700),
+                                        style=btn_style(ft.Colors.RED_700),
                                         on_click=lambda _: (
                                             (
                                                 lambda l1, l2, w1, w2: (
@@ -786,7 +786,7 @@ def main(page: ft.Page):
                             ft.Row(g2, spacing=4, wrap=True),
                             ft.FilledButton(
                                 "ਗੁਨੀਆ ਚੈੱਕ ਕਰੋ",
-                                style=btn_style(ft.colors.INDIGO_700),
+                                style=btn_style(ft.Colors.INDIGO_700),
                                 on_click=lambda _: (
                                     (
                                         lambda v1, v2: (
@@ -806,7 +806,7 @@ def main(page: ft.Page):
                             sf_b2_res,
                             ft.Row(sf_b3, spacing=4, wrap=True),
                             sf_b3_res,
-                            ft.FilledButton("ਬਾਹੀ ਲੱਭੋ", on_click=find_missing_side, style=btn_style(ft.colors.ORANGE_800)),
+                            ft.FilledButton("ਬਾਹੀ ਲੱਭੋ", on_click=find_missing_side, style=btn_style(ft.Colors.ORANGE_800)),
                             sf_b4_res,
                         ],
                         spacing=8,
@@ -822,7 +822,7 @@ def main(page: ft.Page):
                     content=ft.Column(
                         [
                             ft.Row([conv_input, conv_dropdown], spacing=6, wrap=True),
-                            ft.FilledButton("ਬਦਲੋ", on_click=convert_units, style=btn_style(ft.colors.BLUE_700)),
+                            ft.FilledButton("ਬਦਲੋ", on_click=convert_units, style=btn_style(ft.Colors.BLUE_700)),
                             conv_res,
                         ],
                         spacing=8,
@@ -833,14 +833,14 @@ def main(page: ft.Page):
         ft.Container(
             padding=10,
             margin=ft.margin.only(top=8),
-            bgcolor=ft.colors.WHITE,
+            bgcolor=ft.Colors.WHITE,
             border_radius=10,
             content=ft.Column(
                 [
                     ft.Row(
                         [
                             ft.Text("📋 ਹਿਸਟਰੀ", size=15, weight="bold"),
-                            ft.IconButton(ft.icons.DELETE_SWEEP, icon_color="red", on_click=clear_all_history),
+                            ft.IconButton(ft.Icons.DELETE_SWEEP, icon_color="red", on_click=clear_all_history),
                         ],
                         alignment="spaceBetween",
                     ),
